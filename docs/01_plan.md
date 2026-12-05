@@ -1,16 +1,18 @@
 # Project Plan: MoneyTracker CLI
 
 ## Problem and Users  
-Students and individuals often lose track of daily income and expenses when opening heavy apps or spreadsheets takes too much effort. This C# CLI app is for terminal users who want a simple way to record and check personal finances during a session.  
+Dalam kehidupan sehari-hari, mengelola keuangan merupakan hal yang penting, baik bagi mahasiswa maupun masyarakat umum. Namun, masih banyak individu yang kesulitan dalam mencatat dan memantau pemasukan serta pengeluaran secara teratur. Kebiasaan mencatat keuangan secara manual sering kali dianggap merepotkan karena membutuhkan waktu dan usaha lebih.
+
+Oleh karena itu, dibuatlah sebuah aplikasi berbasis CLI (Command Line Interface) bernama MoneyTracker yang dapat digunakan untuk mencatat pemasukan dan pengeluaran, serta melihat riwayat transaksi dan saldo keuangan. Aplikasi ini diharapkan dapat membantu mahasiswa maupun individu dalam mengelola dan memantau kondisi keuangan mereka dengan cara yang sederhana dan praktis.
 
 ## SDLC Method  
-Waterfall. The app is small and the features are clear from the start.  
+Waterfall. Aplikasi MoneyTracker memiliki kebutuhan dan fitur yang relatif sederhana serta sudah dapat ditentukan sejak awal, seperti pencatatan pemasukan, pengeluaran, dan perhitungan saldo. Oleh karena itu, metode Waterfall dipilih karena proses pengembangan dapat dilakukan secara terstruktur dan berurutan, mulai dari analisis kebutuhan, perancangan sistem, implementasi kode, hingga pengujian untuk menghasilkan aplikasi yang siap digunakan.
 
 ## Members and Tasks  
 | Member | Tasks |
 | :--- | :--- |
-| Sulthan Dafaa | Requirements, code, testing,  |
-| Fahmi Ilmi | Use case, design, code, slides |
+| Sulthaan Daffaa' Hadiansyach | Requirements, code, testing, readme |
+| Muhammad Fahmi Ilmi | Use case, design, code, slides |
 
 ## Schedule  
 
