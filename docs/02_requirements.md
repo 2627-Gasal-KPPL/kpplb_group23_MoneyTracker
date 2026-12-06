@@ -26,9 +26,10 @@
 | **FR-03** | **Lihat Saldo & Ringkasan** | Pengguna dapat melihat total pemasukan, total pengeluaran, dan saldo bersih (`Total Pemasukan - Total Pengeluaran`) yang terhitung otomatis dari seluruh transaksi tersimpan. | Must Have |
 | **FR-04** | **Lihat Riwayat Transaksi** | Pengguna dapat menampilkan daftar seluruh transaksi yang pernah dicatat dalam format tabel CLI yang rapi (memuat ID/nomor, tanggal, jenis transaksi, keterangan, dan nominal). | Must Have |
 | **FR-05** | **Filter Riwayat Transaksi** | Pengguna dapat menyaring riwayat transaksi berdasarkan jenis (*Pemasukan* atau *Pengeluaran*) atau bulan tertentu untuk memudahkan pemantauan. | Should Have |
-| **FR-06** | **Hapus Transaksi** | Pengguna dapat menghapus transaksi tertentu berdasarkan ID/nomor urut apabila terjadi kesalahan pencatatan, dan saldo otomatis diperbarui. | Should Have |
-| **FR-07** | **Penyimpanan Data Lokal** | Sistem otomatis memuat data transaksi dari file lokal (misal: `transactions.json` atau `transactions.csv`) saat aplikasi dibuka dan menyimpan perubahan setiap kali ada transaksi baru atau penghapusan. | Must Have |
-| **FR-08** | **Menu Navigasi & Keluar** | Aplikasi menampilkan menu utama bernomor secara berulang hingga pengguna memilih opsi keluar. Input menu yang tidak dikenali harus ditolak dengan pesan error yang jelas. | Must Have |
+| **FR-06** | **Edit Transaksi** | Pengguna dapat mengubah detail transaksi tertentu berdasarkan ID/nomor urut apabila terjadi kesalahan pencatatan, dan saldo otomatis diperbarui. | Should Have |
+| **FR-07** | **Hapus Transaksi** | Pengguna dapat menghapus transaksi tertentu berdasarkan ID/nomor urut apabila terjadi kesalahan pencatatan, dan saldo otomatis diperbarui. | Should Have |
+| **FR-08** | **Penyimpanan Data Lokal** | Sistem otomatis memuat data transaksi dari file lokal (misal: `transactions.json` atau `transactions.csv`) saat aplikasi dibuka dan menyimpan perubahan setiap kali ada transaksi baru atau penghapusan. | Must Have |
+| **FR-09** | **Menu Navigasi & Keluar** | Aplikasi menampilkan menu utama bernomor secara berulang hingga pengguna memilih opsi keluar. Input menu yang tidak dikenali harus ditolak dengan pesan error yang jelas. | Must Have |
 
 ---
 
