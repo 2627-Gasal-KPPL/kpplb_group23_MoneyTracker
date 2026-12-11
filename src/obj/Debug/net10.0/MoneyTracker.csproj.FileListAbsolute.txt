@@ -1,0 +1,15 @@
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\bin\Debug\net10.0\MoneyTracker.exe
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\bin\Debug\net10.0\MoneyTracker.deps.json
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\bin\Debug\net10.0\MoneyTracker.runtimeconfig.json
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\bin\Debug\net10.0\MoneyTracker.dll
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\bin\Debug\net10.0\MoneyTracker.pdb
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\obj\Debug\net10.0\MoneyTracker.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\obj\Debug\net10.0\MoneyTracker.AssemblyInfoInputs.cache
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\obj\Debug\net10.0\MoneyTracker.AssemblyInfo.cs
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\obj\Debug\net10.0\MoneyTracker.csproj.CoreCompileInputs.cache
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\obj\Debug\net10.0\MoneyTracker.sourcelink.json
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\obj\Debug\net10.0\MoneyTracker.dll
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\obj\Debug\net10.0\refint\MoneyTracker.dll
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\obj\Debug\net10.0\MoneyTracker.pdb
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\obj\Debug\net10.0\MoneyTracker.genruntimeconfig.cache
+C:\Users\ADVAN\Downloads\kppl\kppl_fp\kpplb_group23_MoneyTracker\src\obj\Debug\net10.0\ref\MoneyTracker.dll

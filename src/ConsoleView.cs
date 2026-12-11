@@ -1,0 +1,135 @@
+using System;
+using System.Globalization;
+
+namespace MoneyTracker
+{
+    public class ConsoleView
+    {
+        public string MenuTitle { get; } = """
+         _______  _______  _        _______          _________ _______  _______  _______  _        _______  _______ 
+    (       )(  ___  )( (    /|(  ____ \|\     /|\__   __/(  ____ )(  ___  )(  ____ \| \    /\(  ____ \(  ____ )
+    | () () || (   ) ||  \  ( || (    \/( \   / )   ) (   | (    )|| (   ) || (    \/|  \  / /| (    \/| (    )|
+    | || || || |   | ||   \ | || (__     \ (_) /    | |   | (____)|| (___) || |      |  (_/ / | (__    | (____)|
+    | |(_)| || |   | || (\ \) ||  __)     \   /     | |   |     __)|  ___  || |      |   _ (  |  __)   |     __)
+    | |   | || |   | || | \   || (         ) (      | |   | (\ (   | (   ) || |      |  ( \ \ | (      | (\ (   
+    | )   ( || (___) || )  \  || (____/\   | |      | |   | ) \ \__| )   ( || (____/\|  /  \ \| (____/\| ) \ \__
+    |/     \|(_______)|/    )_)(_______/   \_/      )_(   |/   \__/|/     \|(_______/|_/    \/(_______/|/   \__/
+                                                                                                            
+    """;
+
+        public void ShowTitle()
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine(MenuTitle);
+
+            // Always reset console colors so subsequent prompts do not inherit banner styling
+            Console.ResetColor();
+        }
+
+        public void ShowMenu()
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine();
+            Console.WriteLine("===========Menu=============");
+            Console.WriteLine("1. Add Catatan");
+            Console.WriteLine("7. Exit");
+            Console.ResetColor();
+        }
+
+        public void ShowMessage(string message)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine(message);
+            Console.ResetColor();
+        }
+
+        public void ShowError(string message)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine($"Error: {message}");
+            Console.ResetColor();
+        }
+
+        public int ReadMenuChoice(int min, int max)
+        {
+            while (true)
+            {
+                string? input = Console.ReadLine();
+                if (int.TryParse(input?.Trim(), out int choice) && choice >= min && choice <= max)
+                {
+                    return choice;
+                }
+
+                ShowError($"Please enter a number between {min} and {max}.");
+                Console.Write("Choose menu: ");
+            }
+        }
+
+        public double ReadPositiveAmount(string prompt = "Amount (Rp): ")
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string? input = Console.ReadLine();
+                if (double.TryParse(input?.Trim(), out double amount) && !double.IsNaN(amount) && !double.IsInfinity(amount) && amount > 0)
+                {
+                    return amount;
+                }
+
+                ShowError("Amount must be a valid number greater than 0.");
+            }
+        }
+
+        public string ReadTransactionType(string prompt = "Type (1 = income, 2 = expense): ")
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string? input = Console.ReadLine()?.Trim().ToLowerInvariant();
+                if (input == "1" || input == "income")
+                    return "income";
+                if (input == "2" || input == "expense")
+                    return "expense";
+
+                ShowError("Please choose 1 (income) or 2 (expense).");
+            }
+        }
+
+        public string ReadNonEmptyString(string prompt = "Description / Category: ")
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string? input = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(input))
+                {
+                    return input.Trim();
+                }
+
+                ShowError("Description is required.");
+            }
+        }
+
+        public DateOnly ReadDateOrDefault(DateOnly defaultDate, string prompt = "Date (yyyy-MM-dd, Enter for today): ")
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string? input = Console.ReadLine();
+
+                // Pressing Enter without typing falls back to today's date (or the existing date when editing)
+                if (string.IsNullOrWhiteSpace(input))
+                {
+                    return defaultDate;
+                }
+
+                if (DateOnly.TryParseExact(input.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateOnly parsedDate))
+                {
+                    return parsedDate;
+                }
+
+                ShowError("Invalid date format. Please use yyyy-MM-dd (e.g. 2026-12-06).");
+            }
+        }
+    }
+}
