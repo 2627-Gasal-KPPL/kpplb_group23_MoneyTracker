@@ -36,6 +36,26 @@ namespace MoneyTracker
             Console.ResetColor();
         }
 
+        public void ShowTransactions(IReadOnlyCollection<Transaction> transactions, string emptyMessage = "No transactions recorded yet.")
+        {
+            Console.ForegroundColor = ConsoleColor.Magenta;
+            Console.WriteLine("\n=== Transaction History ===");
+            if (transactions.Count == 0)
+            {
+                Console.WriteLine(emptyMessage);
+                Console.ResetColor();
+                return;
+            }
+
+            Console.WriteLine("ID | Date       | Type    | Description          | Amount");
+            Console.WriteLine("---------------------------------------------------------------");
+            foreach (var transaction in transactions)
+            {
+                Console.WriteLine(transaction.ToString());
+            }
+            Console.ResetColor();
+        }                                                                                       
+
         public void ShowMessage(string message)
         {
             Console.ForegroundColor = ConsoleColor.Yellow;
