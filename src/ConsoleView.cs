@@ -32,6 +32,8 @@ namespace MoneyTracker
             Console.WriteLine();
             Console.WriteLine("===========Menu=============");
             Console.WriteLine("1. Add Catatan");
+            Console.WriteLine("2. View Transactions");
+            Console.WriteLine("3. View Summary");
             Console.WriteLine("7. Exit");
             Console.ResetColor();
         }
@@ -54,7 +56,18 @@ namespace MoneyTracker
                 Console.WriteLine(transaction.ToString());
             }
             Console.ResetColor();
-        }                                                                                       
+        }
+
+        public void ShowSummary(double totalIncome, double totalExpense, double balance)
+        {
+            var idCulture = CultureInfo.GetCultureInfo("id-ID");
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.WriteLine("\n=== Financial Summary ===");
+            Console.WriteLine($"Total Income  : Rp{totalIncome.ToString("N0", idCulture)}");
+            Console.WriteLine($"Total Expense : Rp{totalExpense.ToString("N0", idCulture)}");
+            Console.WriteLine($"Balance       : Rp{balance.ToString("N0", idCulture)}");
+            Console.ResetColor();
+        }
 
         public void ShowMessage(string message)
         {

@@ -29,5 +29,19 @@ namespace MoneyTracker
             return _transactions.AsReadOnly();
         }
         
+        public double GetTotalIncome()
+        {
+            return SumByType("income");
+        }
+
+        public double GetTotalExpense()
+        {
+            return SumByType("expense");
+        }
+
+        public double GetBalance()
+        {
+            return GetTotalIncome() - GetTotalExpense();
+        }
     }
 }
