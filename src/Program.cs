@@ -43,5 +43,11 @@ namespace MoneyTracker
             tracker.AddTransaction(type, amount, description, date);
             view.ShowMessage("Transaction added successfully.");
         }
+
+        private static void HandleViewAllTransactions(ConsoleView view, MoneyTracker tracker)
+        {
+            var transactions = tracker.GetAllTransactions();
+            view.ShowTransactions(transactions);
+        }
     }
 }

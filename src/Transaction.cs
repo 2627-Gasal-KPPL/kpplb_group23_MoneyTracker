@@ -24,6 +24,12 @@ namespace MoneyTracker
             Date = date == default ? DateOnly.FromDateTime(DateTime.Today) : date;
         }
 
+        public override string ToString()
+        {
+            string formattedAmount = Amount.ToString("N0", CultureInfo.GetCultureInfo("id-ID"));
+            return $"{Id} | {Date:yyyy-MM-dd} | {Type} | {Description} | Rp{formattedAmount}";
+        }
+
         private static void ValidateId(int id)
         {
             if (id <= 0)
