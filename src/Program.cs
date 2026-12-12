@@ -22,11 +22,17 @@ namespace MoneyTracker
                     case 1:
                         HandleAddTransaction(consoleView, moneyTracker);
                         break;
+                    case 2:
+                        HandleViewAllTransactions(consoleView, moneyTracker);
+                        break;
+                    case 3:
+                        HandleViewSummary(consoleView, moneyTracker);
+                        break;
                     case 7:
                         consoleView.ShowMessage("Keluar dari aplikasi...");
                         return;
                     default:
-                        // Menu options 2-6 are implemented on separate feature branches
+                        // Menu options 4-6 are implemented on separate feature branches
                         consoleView.ShowError("Fitur belum tersedia.");
                         break;
                 }
@@ -48,6 +54,14 @@ namespace MoneyTracker
         {
             var transactions = tracker.GetAllTransactions();
             view.ShowTransactions(transactions);
+        }
+
+        private static void HandleViewSummary(ConsoleView view, MoneyTracker tracker)
+        {
+            double totalIncome = tracker.GetTotalIncome();
+            double totalExpense = tracker.GetTotalExpense();
+            double balance = tracker.GetBalance();
+            view.ShowSummary(totalIncome, totalExpense, balance);
         }
     }
 }
