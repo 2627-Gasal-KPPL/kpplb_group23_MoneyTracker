@@ -28,11 +28,14 @@ namespace MoneyTracker
                     case 3:
                         HandleViewSummary(consoleView, moneyTracker);
                         break;
+                    case 4:
+                        HandleFilterTransactions(consoleView, moneyTracker);
+                        break;
                     case 7:
                         consoleView.ShowMessage("Keluar dari aplikasi...");
                         return;
                     default:
-                        // Menu options 4-6 are implemented on separate feature branches
+                        // Menu options 5-6 are implemented on separate feature branches
                         consoleView.ShowError("Fitur belum tersedia.");
                         break;
                 }
@@ -62,6 +65,38 @@ namespace MoneyTracker
             double totalExpense = tracker.GetTotalExpense();
             double balance = tracker.GetBalance();
             view.ShowSummary(totalIncome, totalExpense, balance);
+        }
+
+        private static void HandleFilterTransactions(ConsoleView view, MoneyTracker tracker)
+        {
+            Console.WriteLine("Filter by: 1 = Transaction Type, 2 = Month");
+            Console.Write("Choose filter option: ");
+            int filterChoice = view.ReadMenuChoice(1, 2);
+
+            if (filterChoice == 1)
+            {
+                string filterType = view.ReadTransactionType("Filter Type (1 = income, 2 = expense): ");
+                var filteredByType = tracker.FilterByType(filterType);
+                view.ShowTransactions(filteredByType, $"No '{filterType}' transactions found.");
+                return;
+            }
+
+            var (year, month) = view.ReadYearMonth();
+            var filteredByMonth = tracker.FilterByMonth(year, month);
+            view.ShowTransactions(filteredByMonth, $"No transactions found for {year:D4}-{month:D2}.");
+        }
+
+        private static void WarnIfExpenseExceedsBalance(
+            ConsoleView view,
+            string type,
+            double amount,
+            double availableBalance,
+            string warningMessage = "Warning: Expense amount exceeds your current balance!")
+        {
+            if (type == "expense" && amount > availableBalance)
+            {
+                view.ShowMessage(warningMessage);
+            }
         }
     }
 }
