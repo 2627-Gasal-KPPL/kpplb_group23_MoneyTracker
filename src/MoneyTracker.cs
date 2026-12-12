@@ -23,5 +23,11 @@ namespace MoneyTracker
             // Increment only after Transaction construction succeeds so failed validations never skip IDs
             _nextId++;
         }
+
+        public IReadOnlyList<Transaction> GetAllTransactions()
+        {
+            return _transactions.AsReadOnly();
+        }
+        
     }
 }
