@@ -25,6 +25,21 @@ namespace MoneyTracker
             Date = date == default ? DateOnly.FromDateTime(DateTime.Today) : date;
         }
 
+         public void Update(string type, double amount, string description)
+        {
+            Update(type, amount, description, Date);
+        }
+
+        public void Update(string type, double amount, string description, DateOnly date)
+        {
+            var (normalizedType, cleanDescription) = ValidateAndNormalizeFields(type, amount, description);
+
+            Type = normalizedType;
+            Amount = amount;
+            Description = cleanDescription;
+            Date = date == default ? Date : date;
+        }
+
         public override string ToString()
         {
             string formattedAmount = Amount.ToString("N0", CultureInfo.GetCultureInfo("id-ID"));
