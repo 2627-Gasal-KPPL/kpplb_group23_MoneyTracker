@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace MoneyTracker
 {
@@ -9,6 +10,8 @@ namespace MoneyTracker
             ConsoleView consoleView = new ConsoleView();
             MoneyTracker moneyTracker = new MoneyTracker();
 
+            // Surface any corrupted-file fallback warning before showing the banner
+            CheckStorageWarning(consoleView, moneyTracker);
             consoleView.ShowTitle();
 
             while (true)
@@ -31,17 +34,19 @@ namespace MoneyTracker
                     case 4:
                         HandleFilterTransactions(consoleView, moneyTracker);
                         break;
-                    case 7:
-                        consoleView.ShowMessage("Keluar dari aplikasi...");
-                        return;
-                    default:
-                        // Menu options 5-6 are implemented on separate feature branches
-                        consoleView.ShowError("Fitur belum tersedia.");
+                    case 5:
+                        HandleEditTransaction(consoleView, moneyTracker);
                         break;
+                    case 6:
+                        HandleDeleteTransaction(consoleView, moneyTracker);
+                        break;
+                    case 7:
+                        HandleExit(consoleView);
+                        return;
                 }
             }
         }
-        
+
         private static void HandleAddTransaction(ConsoleView view, MoneyTracker tracker)
         {
             string type = view.ReadTransactionType();
@@ -49,8 +54,11 @@ namespace MoneyTracker
             string description = view.ReadNonEmptyString();
             DateOnly date = view.ReadDateOrDefault(DateOnly.FromDateTime(DateTime.Today));
 
+            // Warn the user if the expense exceeds current balance, but still allow saving
+            WarnIfExpenseExceedsBalance(view, type, amount, tracker.GetBalance());
+
             tracker.AddTransaction(type, amount, description, date);
-            view.ShowMessage("Transaction added successfully.");
+            view.ShowMessage("Transaction added and saved successfully.");
         }
 
         private static void HandleViewAllTransactions(ConsoleView view, MoneyTracker tracker)
@@ -134,6 +142,25 @@ namespace MoneyTracker
             {
                 view.ShowError(ex.Message);
             }
+        }
+
+        private static void HandleExit(ConsoleView view)
+        {
+            view.ShowMessage("Keluar dari aplikasi...");
+        }
+
+        private static void CheckStorageWarning(ConsoleView view, MoneyTracker tracker)
+        {
+            if (!string.IsNullOrWhiteSpace(tracker.StorageWarning))
+            {
+                view.ShowError(tracker.StorageWarning);
+            }
+        }
+
+        // Reverse the existing transaction's impact first so edit validation checks against pre-transaction balance
+        private static double CalculateBalanceWithoutTransaction(double currentBalance, Transaction existing)
+        {
+            return currentBalance + (existing.Type == "expense" ? existing.Amount : -existing.Amount);
         }
 
         private static void WarnIfExpenseExceedsBalance(

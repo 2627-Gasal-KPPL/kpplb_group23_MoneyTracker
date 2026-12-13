@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Text.Json.Serialization;
 
 namespace MoneyTracker
 {
@@ -11,6 +12,13 @@ namespace MoneyTracker
         public string Description { get; private set; }
         public DateOnly Date { get; private set; }
 
+        public Transaction(int id, string type, double amount, string description)
+            : this(id, type, amount, description, DateOnly.FromDateTime(DateTime.Today))
+        {
+        }
+
+        // Designated for System.Text.Json deserialization because property setters are private
+        [JsonConstructor]
         public Transaction(int id, string type, double amount, string description, DateOnly date)
         {
             ValidateId(id);
@@ -21,11 +29,11 @@ namespace MoneyTracker
             Amount = amount;
             Description = cleanDescription;
 
-            // Default to today's date when callers pass an uninitialized DateOnly struct
+            // Fallback to today's date if deserialized JSON omits or zeroes the date field
             Date = date == default ? DateOnly.FromDateTime(DateTime.Today) : date;
         }
 
-         public void Update(string type, double amount, string description)
+        public void Update(string type, double amount, string description)
         {
             Update(type, amount, description, Date);
         }
@@ -37,6 +45,8 @@ namespace MoneyTracker
             Type = normalizedType;
             Amount = amount;
             Description = cleanDescription;
+
+            // Preserve the existing transaction date when no replacement date is provided
             Date = date == default ? Date : date;
         }
 
@@ -66,7 +76,6 @@ namespace MoneyTracker
             if (string.IsNullOrWhiteSpace(type))
                 throw new ArgumentException("Type is required.", nameof(type));
 
-            // Normalize casing so callers can pass "Income" or "INCOME" without breaking filters
             string normalizedType = type.Trim().ToLowerInvariant();
             if (normalizedType != "income" && normalizedType != "expense")
                 throw new ArgumentException("Type must be 'income' or 'expense'.", nameof(type));
@@ -76,7 +85,6 @@ namespace MoneyTracker
 
         private static void ValidateAmount(double amount)
         {
-            // Reject NaN and Infinity explicitly because floating-point edge cases pass "> 0" checks
             if (double.IsNaN(amount) || double.IsInfinity(amount) || amount <= 0)
                 throw new ArgumentException("Amount must be greater than 0.", nameof(amount));
         }
