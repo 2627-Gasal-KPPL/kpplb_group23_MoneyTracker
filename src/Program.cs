@@ -86,6 +86,42 @@ namespace MoneyTracker
             view.ShowTransactions(filteredByMonth, $"No transactions found for {year:D4}-{month:D2}.");
         }
 
+        private static void HandleEditTransaction(ConsoleView view, MoneyTracker tracker)
+        {
+            try
+            {
+                int id = view.ReadPositiveId();
+                var existing = tracker.GetById(id);
+                if (existing == null)
+                {
+                    view.ShowError($"Transaction with Id {id} was not found.");
+                    return;
+                }
+
+                string typeEdit = view.ReadTransactionType();
+                double amountEdit = view.ReadPositiveAmount();
+                string descriptionEdit = view.ReadNonEmptyString();
+                DateOnly dateEdit = view.ReadDateOrDefault(
+                    existing.Date,
+                    $"Date (yyyy-MM-dd, Enter to keep {existing.Date:yyyy-MM-dd}): ");
+
+                double availableBalance = CalculateBalanceWithoutTransaction(tracker.GetBalance(), existing);
+                WarnIfExpenseExceedsBalance(
+                    view,
+                    typeEdit,
+                    amountEdit,
+                    availableBalance,
+                    "Warning: Updated expense amount exceeds your current balance!");
+
+                tracker.UpdateTransaction(id, typeEdit, amountEdit, descriptionEdit, dateEdit);
+                view.ShowMessage($"Transaction with Id {id} updated successfully.");
+            }
+            catch (KeyNotFoundException ex)
+            {
+                view.ShowError(ex.Message);
+            }
+        }
+
         private static void WarnIfExpenseExceedsBalance(
             ConsoleView view,
             string type,
