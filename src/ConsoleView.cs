@@ -37,6 +37,7 @@ namespace MoneyTracker
             Console.WriteLine("3. View Summary");
             Console.WriteLine("4. Filter Transaction");
             Console.WriteLine("5. Edit Transactions");
+            Console.WriteLine("6. Delete Transaction");
             Console.WriteLine("7. Exit");
             Console.ResetColor();
         }

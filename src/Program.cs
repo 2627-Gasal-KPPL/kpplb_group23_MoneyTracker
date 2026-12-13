@@ -122,6 +122,20 @@ namespace MoneyTracker
             }
         }
 
+        private static void HandleDeleteTransaction(ConsoleView view, MoneyTracker tracker)
+        {
+            try
+            {
+                int idDel = view.ReadPositiveId();
+                tracker.DeleteTransaction(idDel);
+                view.ShowMessage($"Transaction with Id {idDel} deleted successfully.");
+            }
+            catch (KeyNotFoundException ex)
+            {
+                view.ShowError(ex.Message);
+            }
+        }
+
         private static void WarnIfExpenseExceedsBalance(
             ConsoleView view,
             string type,

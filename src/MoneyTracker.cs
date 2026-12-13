@@ -83,6 +83,13 @@ namespace MoneyTracker
             SaveToFile();
         }
 
+         public void DeleteTransaction(int id)
+        {
+            var transaction = GetRequiredTransaction(id);
+            _transactions.Remove(transaction);
+            SaveToFile();
+        }
+
         private double SumByType(string type)
         {
             return _transactions
