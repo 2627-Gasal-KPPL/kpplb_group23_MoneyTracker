@@ -35,7 +35,7 @@ namespace MoneyTracker
             Console.WriteLine("1. Add Catatan");
             Console.WriteLine("2. View Transactions");
             Console.WriteLine("3. View Summary");
-            Console.WriteLine("4. Filter Transaction");
+            Console.WriteLine("4. Filter Transactions");
             Console.WriteLine("5. Edit Transactions");
             Console.WriteLine("6. Delete Transaction");
             Console.WriteLine("7. Exit");
@@ -64,6 +64,7 @@ namespace MoneyTracker
 
         public void ShowSummary(double totalIncome, double totalExpense, double balance)
         {
+            // Use id-ID culture so thousand separators use dots (e.g., Rp100.000) instead of commas
             var idCulture = CultureInfo.GetCultureInfo("id-ID");
             Console.ForegroundColor = ConsoleColor.Blue;
             Console.WriteLine("\n=== Financial Summary ===");
@@ -75,113 +76,153 @@ namespace MoneyTracker
 
         public void ShowMessage(string message)
         {
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine(message);
-            Console.ResetColor();
+            WriteColoredLine(message, ConsoleColor.Yellow);
         }
 
         public void ShowError(string message)
         {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"Error: {message}");
-            Console.ResetColor();
+            WriteColoredLine($"Error: {message}", ConsoleColor.Red);
         }
 
         public int ReadMenuChoice(int min, int max)
         {
-            while (true)
-            {
-                string? input = Console.ReadLine();
-                if (int.TryParse(input?.Trim(), out int choice) && choice >= min && choice <= max)
+            return ReadValidatedInput(
+                prompt: string.Empty,
+                tryParse: input =>
                 {
-                    return choice;
-                }
-
-                ShowError($"Please enter a number between {min} and {max}.");
-                Console.Write("Choose menu: ");
-            }
+                    bool valid = int.TryParse(input?.Trim(), out int choice) && choice >= min && choice <= max;
+                    return (valid, choice);
+                },
+                errorMessage: $"Please enter a number between {min} and {max}.\nChoose menu: "
+            );
         }
 
         public double ReadPositiveAmount(string prompt = "Amount (Rp): ")
         {
-            while (true)
-            {
-                Console.Write(prompt);
-                string? input = Console.ReadLine();
-                if (double.TryParse(input?.Trim(), out double amount) && !double.IsNaN(amount) && !double.IsInfinity(amount) && amount > 0)
+            return ReadValidatedInput(
+                prompt: prompt,
+                tryParse: input =>
                 {
-                    return amount;
-                }
+                    // Guard against special IEEE 754 values ("NaN", "Infinity") that double.TryParse accepts
+                    bool valid = double.TryParse(input?.Trim(), out double amount)
+                        && !double.IsNaN(amount)
+                        && !double.IsInfinity(amount)
+                        && amount > 0;
+                    return (valid, amount);
+                },
+                errorMessage: "Amount must be a valid number greater than 0."
+            );
+        }
 
-                ShowError("Amount must be a valid number greater than 0.");
-            }
+        public int ReadPositiveId(string prompt = "Transaction ID: ")
+        {
+            return ReadValidatedInput(
+                prompt: prompt,
+                tryParse: input =>
+                {
+                    bool valid = int.TryParse(input?.Trim(), out int id) && id > 0;
+                    return (valid, id);
+                },
+                errorMessage: "Id must be greater than 0."
+            );
         }
 
         public string ReadTransactionType(string prompt = "Type (1 = income, 2 = expense): ")
         {
-            while (true)
-            {
-                Console.Write(prompt);
-                string? input = Console.ReadLine()?.Trim().ToLowerInvariant();
-                if (input == "1" || input == "income")
-                    return "income";
-                if (input == "2" || input == "expense")
-                    return "expense";
+            return ReadValidatedInput(
+                prompt: prompt,
+                tryParse: input =>
+                {
+                    string? normalized = input?.Trim().ToLowerInvariant();
+                    if (normalized == "1" || normalized == "income")
+                        return (true, "income");
+                    if (normalized == "2" || normalized == "expense")
+                        return (true, "expense");
 
-                ShowError("Please choose 1 (income) or 2 (expense).");
-            }
+                    return (false, string.Empty);
+                },
+                errorMessage: "Please choose 1 (income) or 2 (expense)."
+            );
         }
 
         public string ReadNonEmptyString(string prompt = "Description / Category: ")
         {
-            while (true)
-            {
-                Console.Write(prompt);
-                string? input = Console.ReadLine();
-                if (!string.IsNullOrWhiteSpace(input))
+            return ReadValidatedInput(
+                prompt: prompt,
+                tryParse: input =>
                 {
-                    return input.Trim();
-                }
-
-                ShowError("Description is required.");
-            }
+                    bool valid = !string.IsNullOrWhiteSpace(input);
+                    return (valid, valid ? input!.Trim() : string.Empty);
+                },
+                errorMessage: "Description is required."
+            );
         }
 
         public DateOnly ReadDateOrDefault(DateOnly defaultDate, string prompt = "Date (yyyy-MM-dd, Enter for today): ")
         {
-            while (true)
-            {
-                Console.Write(prompt);
-                string? input = Console.ReadLine();
-
-                // Pressing Enter without typing falls back to today's date (or the existing date when editing)
-                if (string.IsNullOrWhiteSpace(input))
+            return ReadValidatedInput(
+                prompt: prompt,
+                tryParse: input =>
                 {
-                    return defaultDate;
-                }
+                    // Pressing Enter without typing falls back to today's date (or the existing date when editing)
+                    if (string.IsNullOrWhiteSpace(input))
+                        return (true, defaultDate);
 
-                if (DateOnly.TryParseExact(input.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateOnly parsedDate))
-                {
-                    return parsedDate;
-                }
+                    bool valid = DateOnly.TryParseExact(
+                        input.Trim(),
+                        "yyyy-MM-dd",
+                        CultureInfo.InvariantCulture,
+                        DateTimeStyles.None,
+                        out DateOnly parsedDate);
 
-                ShowError("Invalid date format. Please use yyyy-MM-dd (e.g. 2026-12-06).");
-            }
+                    return (valid, parsedDate);
+                },
+                errorMessage: "Invalid date format. Please use yyyy-MM-dd (e.g. 2026-12-06)."
+            );
         }
 
         public (int Year, int Month) ReadYearMonth(string prompt = "Month (yyyy-MM, e.g. 2026-12): ")
         {
+            return ReadValidatedInput(
+                prompt: prompt,
+                tryParse: input =>
+                {
+                    // Append "-01" to leverage DateOnly's strict calendar validation for year-month input
+                    bool valid = DateOnly.TryParseExact(
+                        input?.Trim() + "-01",
+                        "yyyy-MM-dd",
+                        CultureInfo.InvariantCulture,
+                        DateTimeStyles.None,
+                        out DateOnly parsed);
+
+                    return (valid, (parsed.Year, parsed.Month));
+                },
+                errorMessage: "Invalid month format. Please use yyyy-MM (e.g. 2026-12)."
+            );
+        }
+
+        // Centralizes the retry-until-valid console input loop across all typed readers
+        private T ReadValidatedInput<T>(string prompt, Func<string?, (bool IsValid, T Value)> tryParse, string errorMessage)
+        {
             while (true)
             {
-                Console.Write(prompt);
-                string? input = Console.ReadLine()?.Trim();
-                if (DateOnly.TryParseExact(input + "-01", "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateOnly parsed))
-                {
-                    return (parsed.Year, parsed.Month);
-                }
-            
-            ShowError("Invalid month format. Please use yyyy-MM (e.g. 2026-12).");
+                if (!string.IsNullOrEmpty(prompt))
+                    Console.Write(prompt);
+
+                string? input = Console.ReadLine();
+                var (isValid, value) = tryParse(input);
+                if (isValid)
+                    return value;
+
+                ShowError(errorMessage);
             }
+        }
+
+        private static void WriteColoredLine(string text, ConsoleColor color)
+        {
+            Console.ForegroundColor = color;
+            Console.WriteLine(text);
+            Console.ResetColor();
         }
     }
 }

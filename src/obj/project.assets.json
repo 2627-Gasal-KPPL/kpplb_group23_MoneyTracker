@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ADVAN\\Downloads\\kppl\\kppl_fp\\kpplb_group23_MoneyTracker\\src\\MoneyTracker.csproj",
+      "projectUniqueName": "C:\\Users\\ADVAN\\Downloads\\kppl\\fp\\kpplb_group23_MoneyTracker\\src\\MoneyTracker.csproj",
       "projectName": "MoneyTracker",
-      "projectPath": "C:\\Users\\ADVAN\\Downloads\\kppl\\kppl_fp\\kpplb_group23_MoneyTracker\\src\\MoneyTracker.csproj",
+      "projectPath": "C:\\Users\\ADVAN\\Downloads\\kppl\\fp\\kpplb_group23_MoneyTracker\\src\\MoneyTracker.csproj",
       "packagesPath": "C:\\Users\\ADVAN\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ADVAN\\Downloads\\kppl\\kppl_fp\\kpplb_group23_MoneyTracker\\src\\obj\\",
+      "outputPath": "C:\\Users\\ADVAN\\Downloads\\kppl\\fp\\kpplb_group23_MoneyTracker\\src\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\ADVAN\\AppData\\Roaming\\NuGet\\NuGet.Config",
