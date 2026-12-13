@@ -63,6 +63,26 @@ namespace MoneyTracker
                 .AsReadOnly();
         }
 
+        public Transaction? GetById(int id)
+        {
+            ValidateId(id);
+            return _transactions.FirstOrDefault(t => t.Id == id);
+        }
+
+        public void UpdateTransaction(int id, string type, double amount, string description)
+        {
+            var transaction = GetRequiredTransaction(id);
+            transaction.Update(type, amount, description);
+            SaveToFile();
+        }
+
+        public void UpdateTransaction(int id, string type, double amount, string description, DateOnly date)
+        {
+            var transaction = GetRequiredTransaction(id);
+            transaction.Update(type, amount, description, date);
+            SaveToFile();
+        }
+
         private double SumByType(string type)
         {
             return _transactions
