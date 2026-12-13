@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace MoneyTracker
 {
@@ -28,7 +29,7 @@ namespace MoneyTracker
         {
             return _transactions.AsReadOnly();
         }
-        
+
         public double GetTotalIncome()
         {
             return SumByType("income");
@@ -42,6 +43,45 @@ namespace MoneyTracker
         public double GetBalance()
         {
             return GetTotalIncome() - GetTotalExpense();
+        }
+
+        public IReadOnlyList<Transaction> FilterByType(string type)
+        {
+            string normalized = ValidateAndNormalizeType(type);
+            return _transactions
+                .Where(t => string.Equals(t.Type, normalized, StringComparison.OrdinalIgnoreCase))
+                .ToList()
+                .AsReadOnly();
+        }
+
+        public IReadOnlyList<Transaction> FilterByMonth(int year, int month)
+        {
+            ValidateYearMonth(year, month);
+            return _transactions
+                .Where(t => t.Date.Year == year && t.Date.Month == month)
+                .ToList()
+                .AsReadOnly();
+        }
+
+        private double SumByType(string type)
+        {
+            return _transactions
+                .Where(t => string.Equals(t.Type, type, StringComparison.OrdinalIgnoreCase))
+                .Sum(t => t.Amount);
+        }
+
+        private static string ValidateAndNormalizeType(string type)
+        {
+            if (string.IsNullOrWhiteSpace(type))
+                throw new ArgumentException("Type is required.", nameof(type));
+
+            return type.Trim().ToLowerInvariant();
+        }
+
+        private static void ValidateYearMonth(int year, int month)
+        {
+            if (year < 1 || month < 1 || month > 12)
+                throw new ArgumentException("Invalid year or month.");
         }
     }
 }
