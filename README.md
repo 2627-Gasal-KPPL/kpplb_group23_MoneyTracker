@@ -23,17 +23,22 @@ Mengelola keuangan pribadi merupakan kebiasaan penting, tetapi pencatatan secara
 
 ## Cara Menjalankan
 
-1. **Masuk ke direktori proyek:**
+1. **Clone Repository:**
+   ```bash
+   git clone https://github.com/2627-Gasal-KPPL/kpplb_group23_MoneyTracker.git
+   ```
+
+2. **Masuk ke direktori proyek:**
    ```bash
    cd MoneyTracker
    ```
 
-2. **Jalankan aplikasi utama:**
+3. **Jalankan aplikasi utama:**
    ```bash
    dotnet run --project src/MoneyTracker.csproj
    ```
 
-3. **Jalankan pengujian otomatis (17 test cases):**
+4. **Jalankan pengujian otomatis (18 test cases):**
    ```bash
    dotnet run --project tests/MoneyTracker.Tests
    ```
